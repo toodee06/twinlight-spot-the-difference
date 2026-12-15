@@ -1,0 +1,127 @@
+// The six hand designed scenes. Coordinates live in one picture's own space,
+// 600 wide by 540 tall, and art.js draws each named change at exactly the
+// position recorded here. Keeping the data separate from the painting lets
+// tools/simulate.mjs prove that every level is fair and completable.
+
+const d = (id, x, y, radius, kind, label) => ({ id, x, y, radius, kind, label });
+
+export const LEVELS = [
+  {
+    id: 'harbor',
+    name: 'Harbor at Dawn',
+    place: 'Level 1 · Saltwind Bay',
+    seconds: 240,
+    accent: '#ffb84d',
+    blurb: 'Boats, a lighthouse, one pier cat.',
+    differences: [
+      d('sun', 108, 92, 46, 'size and colour', 'The morning sun'),
+      d('gull', 318, 78, 38, 'missing object', 'A gull in the flock'),
+      d('lamp', 516, 148, 38, 'lit or dark', 'The lighthouse lamp'),
+      d('bunting', 210, 234, 38, 'missing object', 'A pennant on the rope'),
+      d('sail', 292, 322, 48, 'pattern', 'The big boat sail'),
+      d('hull', 118, 372, 46, 'colour', 'The small boat hull'),
+      d('buoy', 438, 438, 38, 'colour', 'The harbour buoy'),
+      d('cat', 154, 482, 40, 'added object', 'The pier cat'),
+      d('crate', 512, 492, 42, 'pattern', 'The marked crate'),
+    ],
+  },
+  {
+    id: 'market',
+    name: 'Lantern Night Market',
+    place: 'Level 2 · Ember Lane',
+    seconds: 270,
+    accent: '#ff6b5e',
+    blurb: 'Lanterns, steam and sweet fruit.',
+    differences: [
+      d('moon', 524, 68, 42, 'shape', 'The moon'),
+      d('lantern-red', 148, 128, 40, 'colour', 'A round lantern'),
+      d('lantern-gap', 362, 132, 40, 'missing object', 'A lantern on the string'),
+      d('awning', 300, 250, 50, 'pattern', 'The centre stall awning'),
+      d('sign', 92, 306, 40, 'symbol', 'The hanging shop sign'),
+      d('fruit', 176, 414, 44, 'colour', 'The fruit pile'),
+      d('bowl', 398, 428, 42, 'added object', 'A steaming bowl'),
+      d('hat', 258, 392, 40, 'colour', 'A shopper hat'),
+      d('cat', 482, 492, 40, 'added object', 'The market cat'),
+    ],
+  },
+  {
+    id: 'reef',
+    name: 'The Coral Reef',
+    place: 'Level 3 · Shallow Blue',
+    seconds: 270,
+    accent: '#19b8a6',
+    blurb: 'A turtle, an octopus, lost treasure.',
+    differences: [
+      d('fish-school', 142, 138, 42, 'colour', 'One fish in the school'),
+      d('turtle', 302, 184, 50, 'pattern', 'The turtle shell'),
+      d('fish-gap', 442, 118, 40, 'missing object', 'A lone yellow fish'),
+      d('bubble', 524, 232, 40, 'size', 'The biggest bubble'),
+      d('flower', 76, 356, 40, 'added object', 'A sea flower'),
+      d('coral', 222, 392, 44, 'added object', 'A coral branch'),
+      d('octopus', 486, 366, 46, 'added object', 'The octopus hat'),
+      d('chest', 124, 468, 46, 'open or shut', 'The treasure chest'),
+      d('starfish', 352, 494, 40, 'colour', 'The starfish'),
+    ],
+  },
+  {
+    id: 'camp',
+    name: 'Forest Camp',
+    place: 'Level 4 · Pine Hollow',
+    seconds: 300,
+    accent: '#7ac74f',
+    blurb: 'One tent, one fire, one owl.',
+    differences: [
+      d('moon', 512, 76, 42, 'shape', 'The moon'),
+      d('owl', 118, 168, 42, 'missing object', 'The owl on the branch'),
+      d('tent-door', 300, 368, 48, 'colour', 'The tent door'),
+      d('lantern', 452, 352, 40, 'lit or dark', 'The camp lantern'),
+      d('backpack', 168, 438, 42, 'colour', 'The backpack'),
+      d('fire', 318, 430, 46, 'size', 'The campfire flame'),
+      d('mushrooms', 486, 482, 42, 'count', 'The mushroom patch'),
+      d('rabbit', 84, 486, 40, 'added object', 'The rabbit'),
+    ],
+  },
+  {
+    id: 'observatory',
+    name: 'Observatory Hill',
+    place: 'Level 5 · Starwatch Ridge',
+    seconds: 300,
+    accent: '#8f7bff',
+    blurb: 'A dome under the Milky Way.',
+    differences: [
+      d('comet', 128, 92, 46, 'missing object', 'The comet'),
+      d('planet', 468, 104, 44, 'pattern', 'The ringed planet'),
+      d('constellation', 302, 150, 42, 'count', 'A bright constellation star'),
+      d('telescope', 356, 268, 48, 'colour', 'The telescope tube'),
+      d('dome-window', 238, 292, 40, 'lit or dark', 'The observatory window'),
+      d('dish', 96, 348, 42, 'size', 'The small dish'),
+      d('lamp', 452, 420, 40, 'colour', 'A path lamp'),
+      d('roof', 176, 434, 44, 'colour', 'A village roof'),
+      d('fox', 516, 492, 40, 'added object', 'The fox on the path'),
+    ],
+  },
+  {
+    id: 'village',
+    name: 'Autumn Village',
+    place: 'Level 6 · Mapleford',
+    seconds: 330,
+    accent: '#ff9f43',
+    blurb: 'Clock tower, apples, pumpkins.',
+    differences: [
+      d('birds', 112, 84, 40, 'missing object', 'A bird over the roofs'),
+      d('clock', 310, 150, 42, 'pattern', 'The clock hands'),
+      d('smoke', 474, 168, 42, 'added object', 'Chimney smoke'),
+      d('tree', 84, 286, 46, 'colour', 'The round autumn tree'),
+      d('roof', 206, 242, 46, 'colour', 'A cottage roof'),
+      d('window', 391, 307, 40, 'lit or dark', 'A cottage window'),
+      d('door', 310, 420, 42, 'colour', 'The blue cottage door'),
+      d('apples', 128, 438, 44, 'colour', 'The apple cart load'),
+      d('pumpkins', 470, 452, 44, 'count', 'The pumpkin stack'),
+      d('flowers', 238, 496, 40, 'added object', 'Flowers by the fence'),
+    ],
+  },
+];
+
+export function levelById(id) {
+  return LEVELS.find((level) => level.id === id) || LEVELS[0];
+}
